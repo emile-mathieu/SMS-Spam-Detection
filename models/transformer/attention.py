@@ -26,8 +26,6 @@ class MultiHeadAttention(nn.Module):
         
         return matrix_transposed
 
-
-
     def forward(self, x):
         Q = self.W_q(x)
         K = self.W_k(x)
