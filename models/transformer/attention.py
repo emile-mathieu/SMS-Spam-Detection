@@ -48,6 +48,14 @@ class MultiHeadAttention(nn.Module):
 
         weighted_sum = softmax_scores @ V
 
+        # Have to use reshape because tensor may no longer be contiguous in memory
+        # Instead of -1 we can use d_model
+        # # -1 automatically infers the dimension size while preserving the total number of elements.
+        # Can use it once in reshape so it can figure remainder of dimension.
+        concat = weighted_sum.transpose(1, 2).reshape(B, L, -1)
+
+        return self.W_o(concat)
+
         
 
 
