@@ -50,6 +50,8 @@ class MultiHeadAttention(nn.Module):
         # Instead of -1 we can use d_model
         # # -1 automatically infers the dimension size while preserving the total number of elements.
         # Can use it once in reshape so it can figure remainder of dimension.
+        # Have to transpose back to (B, L, heads, head_dim) and then reshape to (B, L, d_model)
+        # So we can concat the heads back together and pass through the output linear layer.
         concat = weighted_sum.transpose(1, 2).reshape(B, L, -1)
 
         return self.W_o(concat)
