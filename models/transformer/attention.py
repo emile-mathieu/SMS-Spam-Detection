@@ -1,7 +1,6 @@
 import torch 
 import torch.nn as nn
 import torch.nn.functional as F
-import math
 
 class MultiHeadAttention(nn.Module):
     def __init__(self, d_model: int, heads: int = 1) -> None:
@@ -43,7 +42,7 @@ class MultiHeadAttention(nn.Module):
 
         attention_scores = Q @ K.transpose(-1, -2)
 
-        normalize_scores = attention_scores / math.sqrt(self.head_dims)
+        normalize_scores = attention_scores / torch.sqrt(self.head_dims)
 
         softmax_scores = F.softmax(normalize_scores, dim=-1)
 
