@@ -115,13 +115,15 @@ pip install pandas requests scikit-learn tokenizers jupyter
 
 ### Intended Project Structure
 
-Note: The and `data/` directory and `tokenizer/` directories are not included in the repository. Refer to Getting Started for instructions on how to generate them.
+Note: The data/unprocessed/, data/processed/, and tokenizer/ directories are not included in the repository. Refer to the Getting Started section for instructions on how to generate them.
 
 ```text
 ├── notebooks/
 │   ├── dataset.ipynb
 │   └── tokenizer.ipynb
 ├── data/
+│   ├── dataloader.py
+│   ├── dataset.py
 │   ├── unprocessed/
 │   │   └── Dataset_5971.csv
 │   └── processed/
