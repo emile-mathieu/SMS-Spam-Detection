@@ -10,7 +10,7 @@ The project is motivated by the relevance of mobile messaging scams, particularl
 - [x] Data cleaning and label encoding
 - [x] Stratified train, validation and test splitting
 - [x] Custom BPE tokenizer training
-- [ ] Implement PyTorch Dataset and DataLoader
+- [x] Implement PyTorch Dataset and DataLoader
 - [ ] Implement Transformer encoder
 - [ ] Train and evaluate the model with baseline models
 
