@@ -20,9 +20,9 @@ class MultiHeadAttention(nn.Module):
     def reshape_transpose(self, matrix):
         B, L, D = matrix.shape
         
-        matrix_reshaped = matrix.view(B, L, self.heads, self.head_dim)
+        matrix_reshaped = matrix.view(B, L, self.heads, self.head_dims)
         
-        matrix_transposed = matrix_reshaped.tranpose(1,2)
+        matrix_transposed = matrix_reshaped.transpose(1,2)
         
         return matrix_transposed
 
@@ -32,9 +32,12 @@ class MultiHeadAttention(nn.Module):
         V = self.W_v(x)
 
         # Reshape to split the embed into heads and heads.dim
-        Q = reshape_transpose(Q)
-        K = reshape_transpose(K)
-        V = reshape_transpose(V)
+        Q = self.reshape_transpose(Q)
+        K = self.reshape_transpose(K)
+        V = self.reshape_transpose(V)
+
+        # Ignore heads and heads_dim. 
+        B, _, L,_ = Q.shape
 
         # Calculate the attention scores
 
