@@ -5,11 +5,13 @@ from .rope import RoPE
 import math
 
 class GroupedQueryAttention(nn.Module):
-    def __init__(self, d_model: int, heads: int, kv_heads: int) -> None:
+    def __init__(self, d_model: int, heads: int, kv_heads: int, dropout: float = 0.1) -> None:
         super().__init__()
         
         assert heads > 0 and d_model % heads == 0
         assert kv_heads > 0 and heads % kv_heads == 0
+
+        self.attention_dropout = nn.Dropout(p=0.1)
 
         self.heads = heads
         self.kv_heads = kv_heads
@@ -79,6 +81,8 @@ class GroupedQueryAttention(nn.Module):
             normalize_scores = normalize_scores.masked_fill(padding_mask,float("-inf"))
 
         softmax_scores = F.softmax(normalize_scores, dim=-1)
+
+        softmax_scores = self.attention_dropout(softmax_scores)
 
         weighted_sum = softmax_scores @ V
 
