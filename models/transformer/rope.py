@@ -3,7 +3,7 @@ import torch.nn as nn
 
 
 class RoPE(nn.Module):
-    def __init__(self, head_dim: int, max_seq_len: int,base: int = 10000):
+    def __init__(self, head_dim: int, max_seq_len: int, base: int = 10000):
         super().__init__()
 
         assert head_dim % 2 == 0, "head_dim must be even"

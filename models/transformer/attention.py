@@ -1,6 +1,7 @@
 import torch 
 import torch.nn as nn
 import torch.nn.functional as F
+from .rope import RoPE
 import math
 
 class GroupedQueryAttention(nn.Module):
@@ -21,6 +22,7 @@ class GroupedQueryAttention(nn.Module):
         self.W_v = nn.Linear(d_model, self.kv_projection_dims)
         self.W_k = nn.Linear(d_model, self.kv_projection_dims)
         self.W_o = nn.Linear(d_model, d_model)
+        self.rope = RoPE(self.head_dims, 2048)
 
     def q_reshape_transpose(self, matrix):
         B, L, D = matrix.shape
@@ -40,7 +42,7 @@ class GroupedQueryAttention(nn.Module):
         
         return matrix_transposed
 
-    def forward(self, x):
+    def forward(self, x, attn_mask=None):
         Q = self.W_q(x)
         K = self.W_k(x)
         V = self.W_v(x)
@@ -50,6 +52,11 @@ class GroupedQueryAttention(nn.Module):
         K = self.kv_reshape_transpose(K)
         V = self.kv_reshape_transpose(V)
 
+        # Aplly RoPE to Q and K. RoPE is applied to the last dimension of Q and K, which corresponds to the head dimension. 
+        # This allows the model to incorporate positional information into the attention mechanism, 
+        # enabling it to better capture the relationships between tokens in a sequence based on their positions.
+        Q = self.rope(Q)
+        K = self.rope(K)
         # Ignore heads and heads_dim. 
         B, _, L,_ = Q.shape
 
@@ -61,6 +68,15 @@ class GroupedQueryAttention(nn.Module):
         attention_scores = Q @ K.transpose(-1, -2)
 
         normalize_scores = attention_scores / math.sqrt(self.head_dims)
+
+        # Apply padding mask to the attention scores. 
+        # This is done to prevent the model from attending to padding tokens, 
+        # which do not contain useful information.
+
+        if attn_mask is not None:
+            padding_mask = attn_mask[:, None, None, :] == 0
+
+            normalize_scores = normalize_scores.masked_fill(padding_mask,float("-inf"))
 
         softmax_scores = F.softmax(normalize_scores, dim=-1)
 
