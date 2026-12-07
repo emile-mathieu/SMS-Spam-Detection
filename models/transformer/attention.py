@@ -60,12 +60,13 @@ class GroupedQueryAttention(nn.Module):
         Q = self.rope(Q)
         K = self.rope(K)
         # Ignore heads and heads_dim. 
-        B, _, L,_ = Q.shape
+        B, _, L, D = Q.shape
 
+        Q = Q.reshape(B, self.kv_heads, self.repeats, L, D)
+        
         # Calculate the attention scores
-
-        K = torch.repeat_interleave(K, repeats= self.repeats, dim=1)
-        V = torch.repeat_interleave(V, repeats= self.repeats, dim=1)
+        K = K.unsqueeze(2)
+        V = V.unsqueeze(2)
 
         attention_scores = Q @ K.transpose(-1, -2)
 
@@ -76,7 +77,7 @@ class GroupedQueryAttention(nn.Module):
         # which do not contain useful information.
 
         if attn_mask is not None:
-            padding_mask = attn_mask[:, None, None, :] == 0
+            padding_mask = attn_mask[:, None, None, None, :] == 0
 
             normalize_scores = normalize_scores.masked_fill(padding_mask,float("-inf"))
 
@@ -85,6 +86,8 @@ class GroupedQueryAttention(nn.Module):
         softmax_scores = self.attention_dropout(softmax_scores)
 
         weighted_sum = softmax_scores @ V
+
+        weighted_sum = weighted_sum.reshape(B, self.heads, L, self.head_dims)
 
         # Have to use reshape because tensor may no longer be contiguous in memory
         # Instead of -1 we can use d_model
