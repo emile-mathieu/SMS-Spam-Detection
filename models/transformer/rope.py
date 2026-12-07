@@ -41,8 +41,8 @@ class RoPE(nn.Module):
         x2 = x[..., 1]
 
         # Retrieve positional cosine and sine
-        cos = self.cos[:L].unsqueeze(0).unsqueeze(0)
-        sin = self.sin[:L].unsqueeze(0).unsqueeze(0)
+        cos = self.cos[:L].unsqueeze(0).unsqueeze(0).to(dtype=x.dtype)
+        sin = self.sin[:L].unsqueeze(0).unsqueeze(0).to(dtype=x.dtype)
 
         # Apply 2D rotation to each pair
         rotated_x1 = x1 * cos - x2 * sin
