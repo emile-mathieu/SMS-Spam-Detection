@@ -77,6 +77,12 @@ class GroupedQueryAttention(nn.Module):
         # which do not contain useful information.
 
         if attn_mask is not None:
+            
+            valid_sequences = attn_mask.bool().any(dim=1)
+            
+            if not valid_sequences.all():
+                raise ValueError("Every sequence must contain at least one non-padding token.")
+            
             padding_mask = attn_mask[:, None, None, None, :] == 0
 
             normalize_scores = normalize_scores.masked_fill(padding_mask,float("-inf"))
