@@ -11,7 +11,7 @@ class GroupedQueryAttention(nn.Module):
         assert heads > 0 and d_model % heads == 0
         assert kv_heads > 0 and heads % kv_heads == 0
 
-        self.attention_dropout = nn.Dropout(p=0.1)
+        self.attention_dropout = nn.Dropout(p=dropout)
 
         self.heads = heads
         self.kv_heads = kv_heads
