@@ -32,7 +32,9 @@ def collate_fn(batch, tokenizer: Tokenizer):
     tokenizer.enable_truncation(max_length=256)
     tokenizer.enable_padding(pad_id=tokenizer.token_to_id('[PAD]'), pad_token='[PAD]')
 
-    """batch = [
+    """
+    Example batch:
+    batch = [
     {"text": "Hello!", "label": 0},
     {"text": "You won a prize!", "label": 1},
     {"text": "Call me later", "label": 0}

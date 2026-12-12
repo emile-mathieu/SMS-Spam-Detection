@@ -1,8 +1,8 @@
-import torch 
 import torch.nn as nn
 import torch.nn.functional as F
-from .rope import RoPE
 import math
+
+from .rope import RoPE
 
 class GroupedQueryAttention(nn.Module):
     def __init__(self, d_model: int, heads: int, kv_heads: int, dropout: float = 0.1) -> None:
@@ -44,7 +44,7 @@ class GroupedQueryAttention(nn.Module):
         
         return matrix_transposed
 
-    def forward(self, x, attn_mask=None):
+    def forward(self, x, attn_mask):
         Q = self.W_q(x)
         K = self.W_k(x)
         V = self.W_v(x)

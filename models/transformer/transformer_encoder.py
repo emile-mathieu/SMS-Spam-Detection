@@ -1,4 +1,3 @@
-import torch 
 import torch.nn as nn
 
 from .encoder import EncoderBlock
@@ -13,7 +12,7 @@ class TransformerEncoder(nn.Module):
         ])
         self.final_normalization = RMSNorm(d_model)
 
-    def forward(self, x, attn_mask=None):
+    def forward(self, x, attn_mask):
         for layer in self.layers:
             x = layer(x, attn_mask)
         

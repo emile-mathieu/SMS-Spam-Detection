@@ -1,4 +1,3 @@
-import torch 
 import torch.nn as nn
 
 from .attention import GroupedQueryAttention
@@ -17,7 +16,7 @@ class EncoderBlock(nn.Module):
         self.attention = GroupedQueryAttention(d_model, heads, kv_heads, 0.1)
         self.feedforward = SwiGLU(d_model)
     
-    def forward(self, x, attn_mask=None):
+    def forward(self, x, attn_mask):
         normalized_one = self.normalization_one(x)
         attention = self.attention(normalized_one, attn_mask)
         
