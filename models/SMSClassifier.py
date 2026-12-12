@@ -17,7 +17,7 @@ class SMSClassifier(nn.Module):
         encoded = self.transformer_encoder(embedding, attn_mask)
 
         # Masked Mean Pooling
-        # Need to undqueeze to broadcast
+        # Need to unsqueeze to broadcast
         mask = attn_mask.unsqueeze(-1).to(dtype=encoded.dtype)
 
         summed = (encoded * mask).sum(dim=1)
