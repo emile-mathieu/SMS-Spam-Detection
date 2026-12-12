@@ -24,7 +24,7 @@ class SMSClassifier(nn.Module):
 
         # clamp() restricts a tensor's values to a specified minimum and/or maximum.
         # Imagine an empty sequence: After summing across the sequence dimension: causes division by zero, resulting in NaNs. 
-        counts = mask.sum(dim=1).clamp(min(1))
+        counts = mask.sum(dim=1)
 
         pooled_output = summed / counts
 
