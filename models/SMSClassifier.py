@@ -18,6 +18,8 @@ class SMSClassifier(nn.Module):
 
         # Masked Mean Pooling
         # Need to unsqueeze to broadcast
+        # Because currently attn_mask is of shape (batch_size, seq_len) 
+        # and encoded is of shape (batch_size, seq_len, d_projection)
         mask = attn_mask.unsqueeze(-1).to(dtype=encoded.dtype)
 
         summed = (encoded * mask).sum(dim=1)
