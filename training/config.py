@@ -1,13 +1,13 @@
-from dataclass import dataclass
+from dataclasses import dataclass
 
 @dataclass
 class TrainingConfig:
     # Model params
     vocab_size: int = 2000
     d_model: int = 64
-    d_project: int = 128
+    d_projection: int = 128
     heads: int = 4
-    kv_heads: int = 4
+    kv_heads: int = 2
     num_layers: int = 4
     num_classes: int = 3
 
@@ -21,4 +21,7 @@ class TrainingConfig:
     max_seq_len: int = 128
 
     # Checkpointing 
-    checkpoint_dir: str = "checkpoints/best_model.pt"
+    checkpoint_dir: str = "checkpoints/"
+
+    # History saving
+    history_path: str = "results/"

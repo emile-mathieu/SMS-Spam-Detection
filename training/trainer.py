@@ -42,7 +42,7 @@ def train_one_epoch(model, dataloader, optimizer, criterion, device):
 
     return avg_loss, accuracy
 
-def validate_one_epoch(model, dataloader, criterion, device):
+def evaluate_one_epoch(model, dataloader, criterion, device):
     
     total_loss: float = 0.0
     total_correct: int = 0
