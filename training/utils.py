@@ -42,7 +42,7 @@ def load_model(model: torch.nn.Module, checkpoint_path: str, device: torch.devic
     if not Path(checkpoint_path).exists():
         raise FileNotFoundError(f"Checkpoint file not found at {checkpoint_path}")
     
-    checkpoint = torch.load(checkpoint_path, map_location=device, weight_only=True)
+    checkpoint = torch.load(checkpoint_path, map_location=device, weights_only=True)
     
     model.load_state_dict(checkpoint['model_state_dict'])
     
