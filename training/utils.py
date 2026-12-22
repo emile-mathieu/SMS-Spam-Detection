@@ -37,3 +37,13 @@ def save_best_model(model: torch.nn.Module, optimizer: torch.optim.Optimizer, ep
         'validation_classification_rep': validation_classification_rep,
         'config': asdict(config)  # save config as a dictionary
     }, checkpoint_path)
+
+def load_model(model: torch.nn.Module, checkpoint_path: str, device: torch.device):
+    if not Path(checkpoint_path).exists():
+        raise FileNotFoundError(f"Checkpoint file not found at {checkpoint_path}")
+    
+    checkpoint = torch.load(checkpoint_path, map_location=device, weight_only=True)
+    
+    model.load_state_dict(checkpoint['model_state_dict'])
+    
+    return model, checkpoint
