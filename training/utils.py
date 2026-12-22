@@ -13,7 +13,8 @@ def save_history_to_csv(history: list, history_path: str, model_name: str):
     df_results = pd.DataFrame(history)
     
     # Add additional columns for model name and train/validation type
-    df_results['model_name'] = model_name
+    if 'model_name' not in df_results.columns:
+        df_results['model_name'] = model_name
 
     # Save the DataFrame to a CSV file
     csv_file_path = history_dir / f"{model_name}_history.csv"
