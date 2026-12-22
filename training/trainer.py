@@ -9,11 +9,10 @@ def train_one_epoch(model, dataloader, optimizer, criterion, device):
     all_predictions: list = []
     all_labels: list = []
     
-    for input_ids, attention_mask, labels in dataloader:
-        
-        input_ids = input_ids.to(device)
-        attention_mask = attention_mask.to(device)
-        labels = labels.to(device)
+    for batch in dataloader:
+        input_ids = batch['input_ids'].to(device)
+        attention_mask = batch['attention_mask'].to(device)
+        labels = batch['labels'].to(device)
         
         optimizer.zero_grad()
         
