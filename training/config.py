@@ -18,7 +18,7 @@ class TrainingConfig:
     epochs: int = 20
 
     # Sequence params
-    max_seq_len: int = 128
+    max_seq_len: int = 256
 
     # Checkpointing 
     checkpoint_dir: str = "checkpoints/"

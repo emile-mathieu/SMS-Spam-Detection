@@ -28,8 +28,8 @@ The tokenizer is passed in to tokenize the entire batch,
 truncate sequences exceeding max_length, 
 and pad them to the longest sequence in the current batch.
 """
-def collate_fn(batch, tokenizer: Tokenizer):
-    tokenizer.enable_truncation(max_length=256)
+def collate_fn(batch, tokenizer: Tokenizer, max_length: int):
+    tokenizer.enable_truncation(max_length=max_length)
     tokenizer.enable_padding(pad_id=tokenizer.token_to_id('[PAD]'), pad_token='[PAD]')
 
     """
