@@ -3,47 +3,48 @@ from pathlib import Path
 
 from .trainer import train_one_epoch, evaluate_one_epoch
 from .config import TrainingConfig
-from .utils import save_history_to_csv
+from .utils import save_history_to_csv, save_best_model
 
-def train(model, model_name, train_loader, validation_loader, optimizer, criterion, device):
-    config = TrainingConfig()
-    history = list()
-    best_accuracy: float = float('-inf')
+def train(
+        config: TrainingConfig, 
+        model: torch.nn.Module, 
+        model_name: str, 
+        train_loader: torch.utils.data.DataLoader, 
+        validation_loader: torch.utils.data.DataLoader, 
+        optimizer: torch.optim.Optimizer, 
+        criterion: torch.nn.Module, 
+        device: torch.device
+        ):
+    
+    history: list = []
+
+    best_weighted_f1: float = (-float('inf'))
+
     for epoch in range(config.epochs):
         model.train()
-        train_loss, train_accuracy = train_one_epoch(model, train_loader, optimizer, criterion=criterion, device=device)
+        train_loss, train_classification_rep = train_one_epoch(model, train_loader, optimizer, criterion=criterion, device=device)
         
         model.eval()
-        validation_loss, validation_accuracy = evaluate_one_epoch(model, validation_loader, criterion, device)
+        validation_loss, validation_classification_rep = evaluate_one_epoch(model, validation_loader, criterion, device)
 
         # From a Dictionary of Lists (Most Common)
         # Keys become column names, and lists become the row values. All lists must be the same length
         history.append({
             "epoch": epoch + 1, 
             "train_loss": train_loss,
-            "train_accuracy": train_accuracy,
+            "train_weighted_precision": train_classification_rep['weighted avg']['precision'],
+            "train_weighted_recall": train_classification_rep['weighted avg']['recall'],
+            "train_weighted_f1": train_classification_rep['weighted avg']['f1-score'],
             "validation_loss": validation_loss,
-            "validation_accuracy": validation_accuracy
+            "validation_weighted_precision": validation_classification_rep['weighted avg']['precision'],
+            "validation_weighted_recall": validation_classification_rep['weighted avg']['recall'],
+            "validation_weighted_f1": validation_classification_rep['weighted avg']['f1-score'],
             })
         
-            # Save best model based on validation accuracy
-        if validation_accuracy > best_accuracy:
-            best_accuracy = validation_accuracy
-            
-            # Check if the checkpoint directory exists, if not, create it
-            checkpoint_dir = Path(config.checkpoint_dir)
-            checkpoint_dir.mkdir(parents=True, exist_ok=True)
-
-            checkpoint_path = checkpoint_dir / f"{model_name}_best_model.pt"
-            torch.save({
-                'epoch': epoch + 1,
-                'model_state_dict': model.state_dict(),
-                'optimizer_state_dict': optimizer.state_dict(),
-                'train_loss': train_loss,
-                'train_accuracy': train_accuracy,
-                'validation_loss': validation_loss,
-                'validation_accuracy': validation_accuracy
-            }, checkpoint_path)
+            # Save best model based on weighted F1 score
+        if validation_classification_rep['weighted avg']['f1-score'] > best_weighted_f1:
+            best_weighted_f1 = validation_classification_rep['weighted avg']['f1-score']
+            save_best_model(model, optimizer, epoch, train_loss, validation_loss, train_classification_rep, validation_classification_rep, config.checkpoint_dir, model_name, config)
     
     save_history_to_csv(history, config.history_path, model_name)
 

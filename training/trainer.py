@@ -1,10 +1,14 @@
 import torch
+from sklearn.metrics import classification_report
 
 def train_one_epoch(model, dataloader, optimizer, criterion, device):
     
     total_loss: float = 0.0
-    total_correct: int = 0
     total_samples: int = 0
+    
+    all_predictions: list = []
+    all_labels: list = []
+    
     for input_ids, attention_mask, labels in dataloader:
         
         input_ids = input_ids.to(device)
@@ -31,22 +35,26 @@ def train_one_epoch(model, dataloader, optimizer, criterion, device):
         # argmax takes highest probability
         total_predictions = torch.argmax(logits, dim=1)
 
-        # For each prediction, if equal, sum them
-        # .item() gives us th raw int value
-        total_correct += (total_predictions == labels).sum().item()
+        # extend() adds elements of an iterable to the end of the list
+        # since arrays are fixed size
+        # We use .cpu() to move the tensor from GPU to CPU, and .tolist() to convert it to a Python list
+        all_predictions.extend(total_predictions.cpu().tolist())
+        all_labels.extend(labels.cpu().tolist())
 
         total_samples += input_ids.size(0)
     
     avg_loss = total_loss / total_samples
-    accuracy = total_correct / total_samples
+    classification_rep = classification_report(all_labels, all_predictions, labels=[0, 1, 2], target_names=['ham', 'spam', 'smishing'], output_dict=True, zero_division=0)
 
-    return avg_loss, accuracy
+    return avg_loss, classification_rep
 
 def evaluate_one_epoch(model, dataloader, criterion, device):
     
     total_loss: float = 0.0
-    total_correct: int = 0
     total_samples: int = 0
+
+    all_predictions: list = []
+    all_labels: list = []
     
     with torch.no_grad():
         for input_ids, attention_mask, labels in dataloader:
@@ -61,10 +69,13 @@ def evaluate_one_epoch(model, dataloader, criterion, device):
             total_loss += loss.item() * input_ids.size(0)
 
             total_predictions = torch.argmax(logits, dim=1)
-            total_correct += (total_predictions == labels).sum().item()
+            
+            all_predictions.extend(total_predictions.cpu().tolist())
+            all_labels.extend(labels.cpu().tolist())
 
             total_samples += input_ids.size(0)
-    avg_loss = total_loss / total_samples
-    accuracy = total_correct / total_samples
 
-    return avg_loss, accuracy
+    avg_loss = total_loss / total_samples
+    classification_rep = classification_report(all_labels, all_predictions, labels=[0, 1, 2], target_names=['ham', 'spam', 'smishing'], output_dict=True, zero_division=0)
+
+    return avg_loss, classification_rep
