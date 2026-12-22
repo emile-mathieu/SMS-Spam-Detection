@@ -24,7 +24,8 @@ class GroupedQueryAttention(nn.Module):
         self.W_v = nn.Linear(d_model, self.kv_projection_dims)
         self.W_k = nn.Linear(d_model, self.kv_projection_dims)
         self.W_o = nn.Linear(d_model, d_model)
-        self.rope = RoPE(self.head_dims, 2048)
+        # Remember to put same max_seq_len as your config
+        self.rope = RoPE(self.head_dims, 256)
 
     def q_reshape_transpose(self, matrix):
         B, L, D = matrix.shape
