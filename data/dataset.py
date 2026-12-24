@@ -48,6 +48,19 @@ def collate_fn(batch, tokenizer: Tokenizer, max_length: int):
     # Tokenize the texts
     encodings = tokenizer.encode_batch(texts)
 
+    # Return a dictionary containing input_ids, attention_mask, and labels as tensors
+    """
+    Example batch output:
+    {
+        'input_ids': tensor([[  2,  10,  11,], 
+                             [  2,  12,  13,  14,], 
+                             [  2,  15,  16,]]),
+        'attention_mask': tensor([[1, 1, 1, 0], 
+                                  [1, 1, 1, 1], 
+                                  [1, 1, 1, 0]]),
+        'labels': tensor([0, 1, 0])
+    }
+    """
     return {
         'input_ids': torch.tensor([e.ids for e in encodings], dtype=torch.long),
         'attention_mask': torch.tensor([e.attention_mask for e in encodings], dtype=torch.long),
