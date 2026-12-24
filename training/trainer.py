@@ -1,7 +1,9 @@
 import torch
+import torch.nn as nn
+from torch.utils.data import DataLoader
 from sklearn.metrics import classification_report
 
-def train_one_epoch(model, dataloader, optimizer, criterion, device):
+def train_one_epoch(model: nn.Module, dataloader: DataLoader, optimizer: torch.optim.Optimizer, criterion: torch.nn.Module, device: torch.device):
     
     total_loss: float = 0.0
     total_samples: int = 0
@@ -47,7 +49,7 @@ def train_one_epoch(model, dataloader, optimizer, criterion, device):
 
     return avg_loss, classification_rep
 
-def evaluate_one_epoch(model, dataloader, criterion, device):
+def evaluate_one_epoch(model: nn.Module, dataloader: DataLoader, criterion: torch.nn.Module, device: torch.device):
     
     total_loss: float = 0.0
     total_samples: int = 0
