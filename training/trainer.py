@@ -56,11 +56,11 @@ def evaluate_one_epoch(model, dataloader, criterion, device):
     all_labels: list = []
     
     with torch.no_grad():
-        for input_ids, attention_mask, labels in dataloader:
+        for batch in dataloader:
             
-            input_ids = input_ids.to(device)
-            attention_mask = attention_mask.to(device)
-            labels = labels.to(device)
+            input_ids = batch['input_ids'].to(device)
+            attention_mask = batch['attention_mask'].to(device)
+            labels = batch['labels'].to(device)
 
             logits = model(input_ids, attention_mask)
 
