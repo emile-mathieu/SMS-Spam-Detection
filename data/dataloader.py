@@ -5,7 +5,7 @@ from torch.utils.data import DataLoader
 from functools import partial
 from .dataset import SMSDataset, collate_fn
 
-def create_dataloader(data: pd.DataFrame, tokenizer: Tokenizer, max_length: int, batch_size=32, shuffle=False):
+def create_dataloader(data: pd.DataFrame, tokenizer: Tokenizer, max_length: int, shuffle: bool, batch_size : int = 32):
     dataset = SMSDataset(data)
     # Partial function to pass the tokenizer to the collate_fn
     # As dataloader does not allow passing additional arguments to collate_fn.

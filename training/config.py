@@ -18,6 +18,7 @@ class TrainingConfig:
     epochs: int = 20
 
     # Sequence params
+    # Remember to put same max_seq_len as your config in models/transformer/attention.py
     max_seq_len: int = 256
 
     # Checkpointing 
