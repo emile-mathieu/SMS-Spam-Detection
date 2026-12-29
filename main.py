@@ -23,7 +23,7 @@ def set_seed(seed=42):
 
 def getFile(path: str):
     file_path = Path(path)
-    if file_path: 
+    if file_path.is_file():
         return file_path
     else:
         raise FileNotFoundError(f"{file_path} could not be found: at: {file_path.resolve()}")
