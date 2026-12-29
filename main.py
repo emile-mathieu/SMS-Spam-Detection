@@ -110,7 +110,7 @@ def test_model(model_name: str):
             num_layers=config.num_layers).to(device)
         
         checkpoint_path = getFile(f"checkpoints/{model_name}_best_model.pt")
-        model.load_state_dict(torch.load(checkpoint_path, map_location=device)['model_state_dict'])
+        model.load_state_dict(torch.load(checkpoint_path, map_location=device, weights_only=True)['model_state_dict'])
     
     criterion = nn.CrossEntropyLoss()
     
