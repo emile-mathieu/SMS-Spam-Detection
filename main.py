@@ -88,16 +88,16 @@ def test_model(model_name: str):
 
     set_seed()
 
-    device = torch.device("cuda" if torch.cuda.is_available else "cpu")
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     print(f"Using device: {device}")
 
     tokenizer_path = getFile("tokenizer/tokenizer.json")
     test_dataset_path = getFile("data/processed/test.csv")
 
-    tokenizer = Tokenizer.from_pretrained(tokenizer_path)
+    tokenizer = Tokenizer.from_file(str(tokenizer_path))
 
     test_dataset = pd.read_csv(test_dataset_path)
-    test_loader = create_dataloader(data=test_dataset, tokenizer=tokenizer, max_length=config.max_seq_len, shuffle=True, batch_size=32)
+    test_loader = create_dataloader(data=test_dataset, tokenizer=tokenizer, max_length=config.max_seq_len, shuffle=True, batch_size=config.batch_size)
 
     model = None
     if model_name == "Custom_Transformer_Classifier":
