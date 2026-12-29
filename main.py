@@ -18,7 +18,7 @@ from training.evaluate import test
 def set_seed(seed=42):
     random.seed(seed)
     torch.manual_seed(seed)
-    np.random.default_rng(seed)
+    np.random.seed(seed)
     if torch.cuda.is_available(): torch.cuda.manual_seed_all(seed)
 
 def getFile(path: str):
