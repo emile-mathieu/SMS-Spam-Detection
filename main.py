@@ -44,7 +44,7 @@ def train_model(model_name: str):
 
     set_seed()
 
-    device = torch.device("cuda" if torch.cuda.is_available else "cpu")
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     print(f"Using device: {device}")
 
     tokenizer_path = getFile("tokenizer/tokenizer.json")
