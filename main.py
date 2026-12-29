@@ -50,21 +50,21 @@ def main():
     validation_dataset = pd.read_csv(validation_dataset_path)
     test_dataset = pd.read_csv(test_dataset_path)
 
-    train_loader = create_dataloader(train_dataset, tokenizer, config.max_seq_len, True, 32)
-    validation_loader = create_dataloader(validation_dataset, tokenizer, config.max_seq_len, True, 32)
-    test_loader = create_dataloader(test_dataset, tokenizer, config.max_seq_len, True, 32)
+    train_loader = create_dataloader(data=train_dataset, tokenizer=tokenizer, max_length=config.max_seq_len, shuffle=True, batch_size=32)
+    validation_loader = create_dataloader(data=validation_dataset, tokenizer=tokenizer, max_length=config.max_seq_len, shuffle=True, batch_size=32)
+    test_loader = create_dataloader(data=test_dataset, tokenizer=tokenizer, max_length=config.max_seq_len, shuffle=True, batch_size=32)
 
     model = SMSClassifier(
-        config.vocab_size, 
-        config.d_model, 
-        config.d_projection, 
-        config.heads, 
-        config.kv_heads, 
-        config.num_layers).to(device)
+        vocab_size=config.vocab_size, 
+        d_model=config.d_model, 
+        d_projection=config.d_projection, 
+        heads=config.heads, 
+        kv_heads=config.kv_heads, 
+        num_layers=config.num_layers).to(device)
     
     criterion = nn.CrossEntropyLoss()
 
-    optimizer = torch.optim.AdamW(model.parameters, lr=config.learning_rate, weight_decay=config.weight_decay)
+    optimizer = torch.optim.AdamW(params=model.parameters(), lr=config.learning_rate, weight_decay=config.weight_decay)
 
     history = train(config, model, "Custom_Transformer_Classifier", train_loader, validation_loader, optimizer, criterion, device)
 
