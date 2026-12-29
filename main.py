@@ -56,8 +56,8 @@ def train_model(model_name: str):
     train_dataset = pd.read_csv(train_dataset_path)
     validation_dataset = pd.read_csv(validation_dataset_path)
 
-    train_loader = create_dataloader(data=train_dataset, tokenizer=tokenizer, max_length=config.max_seq_len, shuffle=True, batch_size=32)
-    validation_loader = create_dataloader(data=validation_dataset, tokenizer=tokenizer, max_length=config.max_seq_len, shuffle=True, batch_size=32)
+    train_loader = create_dataloader(data=train_dataset, tokenizer=tokenizer, max_length=config.max_seq_len, shuffle=True, batch_size=config.batch_size)
+    validation_loader = create_dataloader(data=validation_dataset, tokenizer=tokenizer, max_length=config.max_seq_len, shuffle=True, batch_size=config.batch_size)
 
     model = None
     if model_name == "Custom_Transformer_Classifier":
