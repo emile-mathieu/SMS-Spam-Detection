@@ -51,7 +51,7 @@ def train_model(model_name: str):
     train_dataset_path = getFile("data/processed/train.csv")
     validation_dataset_path = getFile("data/processed/val.csv")
 
-    tokenizer = Tokenizer.from_pretrained(tokenizer_path)
+    tokenizer = Tokenizer.from_file(str(tokenizer_path))
 
     train_dataset = pd.read_csv(train_dataset_path)
     validation_dataset = pd.read_csv(validation_dataset_path)
