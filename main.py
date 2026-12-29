@@ -32,7 +32,7 @@ def parse_args():
     parser = argparse.ArgumentParser(description="Arguments for training and testing different models.")
     
     # Todo: add other models to the choices list later on.
-    parser.add_argument("--model_name", type=str, default="Custom_Transformer_Classifier", help="Name of the model to train.")
+    parser.add_argument("--model_name", type=str, choices=["Custom_Transformer_Classifier"], default="Custom_Transformer_Classifier", help="Name of the model to train.")
     parser.add_argument("--mode", type=str, choices=["train", "test"], default="train", help="Mode to run the script in: 'train' or 'test'.")
     
     args = parser.parse_args()
