@@ -207,7 +207,26 @@ The model returns raw logits, which can be passed directly to PyTorch's `CrossEn
 
 ## Training
 
-**TODO:**
+The training pipeline is orchestrated through `main.py`, which supports separate training and testing modes.
+
+### Train the Model
+
+```bash
+python main.py --mode train --model_name Custom_Transformer_Classifier
+```
+
+The training pipeline:
+
+1. Loads the tokenizer and processed datasets.
+2. Initialises the custom Transformer classifier.
+3. Configures AdamW optimiser and CrossEntropyLoss.
+4. Trains the model and evaluates it on the validation set across multiple epochs.
+5. Tracks training and validation loss, precision, recall and F1-score.
+6. Saves the best-performing model checkpoint based on validation weighted F1-score.
+
+Training history is exported to CSV, while the best model checkpoint is saved under `checkpoints/`.
+
+To customize export paths and what the model saves, check `config.py` and `training/utils.py`.
 
 ## Evaluation
 
