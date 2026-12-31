@@ -5,7 +5,7 @@ import torch
 from training.config import TrainingConfig
 
 from .trainer import evaluate_one_epoch
-from .utils import save_history_to_csv
+from .utils import save_history_to_csv, plot_test_loss, plot_test_weighted_f1
 
 def test(
     config: TrainingConfig,
@@ -30,6 +30,8 @@ def test(
         })
     
     save_history_to_csv(history, config.history_path, model_name + "_test")
+    plot_test_loss(history, model_name, config.history_path)
+    plot_test_weighted_f1(history, model_name, config.history_path)
 
     return history
 
