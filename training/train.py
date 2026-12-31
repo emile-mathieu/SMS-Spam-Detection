@@ -1,9 +1,8 @@
 import torch
-from pathlib import Path
 
 from .trainer import train_one_epoch, evaluate_one_epoch
 from .config import TrainingConfig
-from .utils import save_history_to_csv, save_best_model
+from .utils import save_history_to_csv, save_best_model, plot_train_validation_loss, plot_weighted_f1
 
 def train(
         config: TrainingConfig, 
@@ -47,5 +46,7 @@ def train(
             save_best_model(model, optimizer, epoch, train_loss, validation_loss, train_classification_rep, validation_classification_rep, config.checkpoint_dir, model_name, config)
     
     save_history_to_csv(history, config.history_path, model_name)
-
+    plot_train_validation_loss(history, model_name, config.history_path)
+    plot_weighted_f1(history, model_name, config.history_path)
+    
     return history
