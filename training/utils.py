@@ -62,7 +62,7 @@ def plot_test_loss(history: list, model_name: str, history_path: str):
     df_results = pd.DataFrame(history)
 
     plt.figure(figsize=(10, 5))
-    plt.plot(df_results['model_name'], df_results['test_loss'], label='Test Loss')
+    plt.plot(df_results['model_name'], df_results['test_loss'], marker='o', label='Test Loss')
     plt.title(f'Test Loss for {model_name}')
     plt.xlabel('Model Name')
     plt.ylabel('Loss')
@@ -79,7 +79,7 @@ def plot_test_weighted_f1(history: list, model_name: str, history_path: str):
     df_results = pd.DataFrame(history)
 
     plt.figure(figsize=(10, 5))
-    plt.plot(df_results['model_name'], df_results['test_weighted_f1'], label='Test Weighted F1')
+    plt.plot(df_results['model_name'], df_results['test_weighted_f1'], marker='o', label='Test Weighted F1')
     plt.title(f'Test Weighted F1 for {model_name}')
     plt.xlabel('Model Name')
     plt.ylabel('Weighted F1 Score')
